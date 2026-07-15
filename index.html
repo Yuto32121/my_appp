@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>絵文字アプリ</title>
+    <link rel="manifest" href="manifest.json">
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f0f8ff;
+            font-family: sans-serif;
+        }
+        #emoji-display {
+            font-size: 6rem;
+            margin-bottom: 30px;
+            min-height: 120px;
+        }
+        button {
+            padding: 15px 40px;
+            font-size: 1.5rem;
+            background-color: #ff6b81;
+            color: white;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: transform 0.1s;
+        }
+        button:active {
+            transform: scale(0.95);
+        }
+    </style>
+</head>
+<body>
+
+    <div id="emoji-display">❓</div>
+    <button onclick="showEmoji()">絵文字を出す！</button>
+
+    <script>
+        // 表示させたい絵文字のリスト
+        const emojis = ['😀', '🎉', '🚀', '🐱', '🌟', '🍔', '🎸', '🍀', '👾', '🔥'];
+
+        function showEmoji() {
+            const randomIndex = Math.floor(Math.random() * emojis.length);
+            document.getElementById('emoji-display').innerText = emojis[randomIndex];
+        }
+
+        // Service Workerの登録（スマホアプリとしてインストールするために必要）
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('sw.js')
+                    .then(reg => console.log('Service Workerが登録されました', reg))
+                    .catch(err => console.log('登録失敗', err));
+            });
+        }
+    </script>
+</body>
+</html>
